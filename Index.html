@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MedResearch Toolkit</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<header>
+<h1>MedResearch Toolkit</h1>
+<p>Open-source tools for medical research and biostatistics.</p>
+</header>
+<nav>
+<a href="#sample-size">Sample Size</a>
+<a href="#statistics">Statistics</a>
+<a href="#review">Systematic Review</a>
+</nav>
+<main>
+<section id="sample-size">
+<h2>Sample Size Calculator</h2>
+<p>Estimate sample size for a population proportion.</p>
+<label for="confidence">Confidence Level</label>
+<select id="confidence">
+<option value="1.645">90%</option>
+<option value="1.96" selected>95%</option>
+<option value="2.576">99%</option>
+</select>
+<label for="proportion">Expected Proportion (%)</label>
+<input id="proportion" type="number" value="50" min="1" max="99">
+<label for="margin">Margin of Error (%)</label>
+<input id="margin" type="number" value="5" min="0.1" max="99">
+<button onclick="calculateSampleSize()">Calculate</button>
+<output id="sampleResult" aria-live="polite"></output>
+<p>Assumes simple random sampling and a large population.</p>
+</section>
+<section id="statistics">
+<h2>Descriptive Statistics</h2>
+<p>Enter numerical values separated by commas.</p>
+<textarea id="numbers" aria-label="Numerical values" placeholder="12, 15, 18, 20, 25"></textarea>
+<button onclick="calculateStatistics()">Analyze Data</button>
+<output id="statsResult" aria-live="polite"></output>
+</section>
+<section id="review">
+<h2>Systematic Review Planner</h2>
+<p>Build your research question using PICO.</p>
+<label for="population">Population</label>
+<input id="population" placeholder="Patient population">
+<label for="intervention">Intervention</label>
+<input id="intervention" placeholder="Treatment or intervention">
+<label for="comparison">Comparison</label>
+<input id="comparison" placeholder="Control or alternative">
+<label for="outcome">Outcome</label>
+<input id="outcome" placeholder="Primary outcome">
+<button onclick="generatePICO()">Generate Research Question</button>
+<output id="picoResult" aria-live="polite"></output>
+</section>
+</main>
+<footer>
+<p>MedResearch Toolkit | Version 0.1.0</p>
+<p>Open Source | MIT License</p>
+<p>For educational and research purposes. Not for clinical decision-making.</p>
+</footer>
+</body>
+</html>
